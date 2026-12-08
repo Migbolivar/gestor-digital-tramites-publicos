@@ -13,8 +13,8 @@ export default async function EditProcedure({ params }: { params: { id: string }
 
   async function save(formData: FormData) {
     "use server";
-    const admin = await getAdmin();
-    if (!admin) redirect("/admin/login");
+    const adminUser = await getAdmin();
+    if (!adminUser) redirect("/admin/login");
     const name = String(formData.get("name") || "");
     const description = String(formData.get("description") || "");
     const estimatedDays = Number(formData.get("estimatedDays") || 0);
@@ -22,10 +22,9 @@ export default async function EditProcedure({ params }: { params: { id: string }
     const validity = String(formData.get("validity") || "");
     const channel = String(formData.get("channel") || "");
     const officeAddress = String(formData.get("officeAddress") || "");
-    await prisma.procedure.update({ where: { id: p.id }, data: { name, description, estimatedDays, cost, validity, channel, officeAddress } });
+    await prisma.procedure.update({ where: { id: p!.id }, data: { name, description, estimatedDays, cost, validity, channel, officeAddress } });
 
-    // update requirement names/descriptions
-    for (const r of p.requirements) {
+    for (const r of p!.requirements) {
       const rname = formData.get(`req_${r.id}_name`);
       const rdesc = formData.get(`req_${r.id}_desc`);
       if (typeof rname === "string") {
@@ -33,13 +32,13 @@ export default async function EditProcedure({ params }: { params: { id: string }
       }
     }
 
-    const last = await prisma.procedureVersion.findFirst({ where: { procedureId: p.id }, orderBy: { version: "desc" } });
+    const last = await prisma.procedureVersion.findFirst({ where: { procedureId: p!.id }, orderBy: { version: "desc" } });
     const version = (last?.version || 0) + 1;
-    const snapshot = await prisma.procedure.findUnique({ where: { id: p.id }, include: { requirements: true, questions: { include: { options: true } }, rules: true } });
-    await prisma.procedureVersion.create({ data: { procedureId: p.id, version, status: "PUBLISHED", publishedBy: admin.email, snapshot: snapshot as any } });
+    const snapshot = await prisma.procedure.findUnique({ where: { id: p!.id }, include: { requirements: true, questions: { include: { options: true } }, rules: true } });
+    await prisma.procedureVersion.create({ data: { procedureId: p!.id, version, status: "PUBLISHED", publishedBy: adminUser.email, snapshot: snapshot as any } });
 
     revalidatePath("/");
-    revalidatePath(`/tramites/${p.slug}`);
+    revalidatePath(`/tramites/${p!.slug}`);
     redirect("/admin");
   }
 

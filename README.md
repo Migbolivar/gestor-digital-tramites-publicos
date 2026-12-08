@@ -24,18 +24,23 @@ Fuente única y dinámica de requisitos para trámites públicos: consulta un tr
 
 ## Despliegue local
 ```bash
-# 1) Copiar variables
+# 1) Variables
 cp .env.example .env
 
-# 2) Levantar app + db
+# 2) Levantar DB + app (aplica schema automáticamente)
 docker compose up --build
 
-# 3) (primera vez) aplicar schema y seed
+# 3) Cargar seeds (primera vez, en otra terminal)
 docker compose exec web npx prisma db push
-docker compose exec web npx prisma db seed
-# o localmente: npm install && npx prisma db push && npm run prisma:seed
+# seed (requiere tsx en entorno dev): recomendado local:
+npm install
+npx prisma db push
+npm run prisma:seed
+npm run dev
 ```
-App: http://localhost:3000
+App: http://localhost:3000  
+Admin: http://localhost:3000/admin/login (admin@tramites.gob / admin123)  
+Mock interop: http://localhost:3000/api/interop/citizen/V-12345678/documents
 
 ## Estado del proyecto
 - [x] Validación de idea (Business Analyst)
@@ -43,5 +48,5 @@ App: http://localhost:3000
 - [x] Backlog épicas/historias (Product Owner) — ver `_bmad-output/epic-gestor-tramites-publicos/`
 - [x] Diseño UX — ver `_bmad-output/epic-gestor-tramites-publicos/ux-epic-gestor-tramites-publicos/ux-flow.md`
 - [x] Arquitectura técnica — ver `_bmad-output/epic-gestor-tramites-publicos/arch-epic-gestor-tramites-publicos/architecture.md`
-- [ ] Implementación
+- [x] Implementación MVP (S1-S4) — Next.js + Prisma + Docker
 - [ ] Demo desplegada
