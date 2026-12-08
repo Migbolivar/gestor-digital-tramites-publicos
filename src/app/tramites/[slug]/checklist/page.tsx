@@ -77,9 +77,9 @@ export default function ChecklistPage() {
         <h2 style={{margin:0,fontSize:"1.1rem"}}>Cero duplicidad (interoperabilidad simulada)</h2>
         <div style={{display:"flex",gap:"0.6rem",flexWrap:"wrap"}}>
           <input value={nationalId} onChange={e=>setNationalId(e.target.value)} className="input" style={{maxWidth:320}} placeholder="ID ciudadano (ej. V-12345678)" />
-          <button onClick={consultInterop} className="btn-secondary">Consultar documentos validados</button>
+          <button type="button" onClick={consultInterop} className="btn-secondary">Consultar documentos validados</button>
         </div>
-        {msg && <p className="muted" style={{fontSize:"0.9rem"}}>{msg}</p>}
+        <p className="muted" style={{fontSize:"0.9rem"}} aria-live="polite">{msg}</p>
         <p className="muted" style={{fontSize:"0.8rem"}}>Prueba: V-12345678 (tiene documentos validados) / V-87654321 (sin registros).</p>
       </section>
 
@@ -102,8 +102,9 @@ export default function ChecklistPage() {
               {!it.validatedBy && (
                 <div style={{marginTop:"0.75rem",display:"flex",flexWrap:"wrap",alignItems:"center",gap:"0.75rem 1rem",fontSize:"0.9rem"}}>
                   <label style={{display:"flex",alignItems:"center",gap:"0.4rem"}}><input type="checkbox" checked={!!checked[it.id]} onChange={e=>setChecked(c=>({...c,[it.id]:e.target.checked}))} /> Ya lo tengo</label>
-                  <label style={{display:"flex",alignItems:"center",gap:"0.4rem"}}>Pre-cargar:
-                    <input type="file" accept=".pdf,.jpg,.jpeg,.png" onChange={e=>{const f=e.target.files?.[0]; if(f) onUpload(it.id,f);}} />
+                  <label style={{display:"flex",alignItems:"center",gap:"0.4rem"}}>
+                    <span>Pre-cargar archivo</span>
+                    <input aria-label={`Pre-cargar archivo para ${it.name}`} type="file" accept=".pdf,.jpg,.jpeg,.png" onChange={e=>{const f=e.target.files?.[0]; if(f) onUpload(it.id,f);}} />
                   </label>
                   {uploads[it.id] && <span style={{color:"var(--valid)",fontSize:"0.85rem"}}>Archivo cargado ✓</span>}
                 </div>
@@ -111,7 +112,7 @@ export default function ChecklistPage() {
             </li>
           ))}
         </ul>
-        <button onClick={generate} disabled={loading} className="btn-primary" style={{marginTop:"1rem"}}>
+        <button type="button" onClick={generate} disabled={loading} className="btn-primary" style={{marginTop:"1rem"}}>
           {loading ? "Generando..." : "Generar comprobante (QR/PDF)"}
         </button>
       </section>

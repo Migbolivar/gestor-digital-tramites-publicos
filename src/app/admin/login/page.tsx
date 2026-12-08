@@ -20,8 +20,10 @@ export default function AdminLogin() {
     <div className="card" style={{maxWidth:480,margin:"2rem auto",padding:"1.5rem"}}>
       <h1 style={{fontSize:"1.6rem",marginTop:0,marginBottom:"1rem"}}>Acceso administración</h1>
       <form onSubmit={submit} className="space-y-3">
-        <input className="input" value={email} onChange={e=>setEmail(e.target.value)} placeholder="Correo" />
-        <input className="input" type="password" value={password} onChange={e=>setPassword(e.target.value)} placeholder="Contraseña" />
+        <label className="label" htmlFor="email">Correo</label>
+        <input id="email" className="input" value={email} onChange={e=>setEmail(e.target.value)} placeholder="correo@ejemplo.gob" autoComplete="username" />
+        <label className="label" htmlFor="password">Contraseña</label>
+        <input id="password" className="input" type="password" value={password} onChange={e=>setPassword(e.target.value)} placeholder="Contraseña" autoComplete="current-password" />
         {error && <p style={{color:"var(--danger)",fontSize:"0.9rem"}}>{error}</p>}
         <button className="btn-primary">Ingresar</button>
       </form>
