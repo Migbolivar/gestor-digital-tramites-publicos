@@ -30,18 +30,18 @@ export default function CasoPage() {
 
   return (
     <div className="space-y-6">
-      <Link href={`/tramites/${proc.slug}`} className="text-sm text-blue-700 hover:underline">← Volver a la ficha</Link>
-      <h1 className="text-2xl font-bold">Mi caso exacto: {proc.name}</h1>
-      <p className="text-slate-600">Responde estas preguntas para obtener solo los requisitos que aplican a tu caso.</p>
+      <Link href={`/tramites/${proc.slug}`} style={{color:"var(--ink-muted)",fontSize:"0.9rem",textDecoration:"none"}}>← Volver a la ficha</Link>
+      <h1 style={{fontSize:"2rem",margin:0}}>Mi caso exacto: {proc.name}</h1>
+      <p className="muted">Responde estas preguntas para obtener solo los requisitos que aplican a tu caso.</p>
 
-      <div className="grid gap-6 md:grid-cols-2">
-        <section className="space-y-4 rounded-lg border bg-white p-4">
-          <h2 className="font-semibold">Preguntas</h2>
+      <div style={{display:"grid",gap:"1.25rem",gridTemplateColumns:"repeat(auto-fit,minmax(300px,1fr))"}}>
+        <section className="card" style={{padding:"1.25rem",display:"grid",gap:"1rem"}}>
+          <h2 style={{margin:0,fontSize:"1.1rem"}}>Preguntas</h2>
           {proc.questions.map((q) => (
-            <div key={q.id} className="space-y-2">
-              <p className="font-medium">{q.text}</p>
+            <div key={q.id} style={{display:"grid",gap:"0.5rem"}}>
+              <p style={{margin:0,fontWeight:600}}>{q.text}</p>
               {q.options.map((o) => (
-                <label key={o.id} className="flex items-center gap-2 text-sm">
+                <label key={o.id} style={{display:"flex",alignItems:"center",gap:"0.5rem",fontSize:"0.92rem"}}>
                   <input type="radio" name={q.id} checked={answers[q.id] === o.id} onChange={() => setAnswers(a => ({ ...a, [q.id]: o.id }))} />
                   {o.label}
                 </label>
@@ -50,18 +50,18 @@ export default function CasoPage() {
           ))}
         </section>
 
-        <section className="rounded-lg border bg-white p-4">
-          <h2 className="font-semibold">Requisitos para tu caso</h2>
-          <ul className="mt-3 space-y-2">
+        <section className="card" style={{padding:"1.25rem"}}>
+          <h2 style={{margin:0,fontSize:"1.1rem"}}>Requisitos para tu caso</h2>
+          <ul style={{marginTop:"0.75rem",listStyle:"none",padding:0,display:"grid",gap:"0.6rem"}}>
             {applicable.map((r) => (
-              <li key={r.id} className="rounded border p-2">
-                <p className="font-medium">{r.name}</p>
-                <p className="text-sm text-slate-600">{r.description}</p>
+              <li key={r.id} className="card" style={{padding:"0.75rem"}}>
+                <p style={{margin:0,fontWeight:600}}>{r.name}</p>
+                <p className="muted" style={{fontSize:"0.88rem",marginTop:"0.2rem"}}>{r.description}</p>
               </li>
             ))}
-            {applicable.length === 0 && <li className="text-sm text-slate-500">Responde las preguntas para ver requisitos.</li>}
+            {applicable.length === 0 && <li className="muted" style={{fontSize:"0.9rem"}}>Responde las preguntas para ver requisitos.</li>}
           </ul>
-          <Link href={`/tramites/${proc.slug}/checklist?answers=${answersParam}`} className="mt-4 inline-block rounded bg-blue-700 px-4 py-2 text-white">
+          <Link href={`/tramites/${proc.slug}/checklist?answers=${answersParam}`} className="btn-primary" style={{marginTop:"1rem",textDecoration:"none",display:"inline-flex"}}>
             Continuar al checklist
           </Link>
         </section>

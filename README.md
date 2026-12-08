@@ -4,6 +4,11 @@ Fuente única y dinámica de requisitos para trámites públicos: consulta un tr
 
 > Proyecto desarrollado para el reto **"Gestor Digital de Trámites Públicos"** (Hackatón 2026).
 
+## Demo en vivo
+- **App:** https://gestor-digital-tramites-publicos-vt.vercel.app/
+- **Admin:** https://gestor-digital-tramites-publicos-vt.vercel.app/admin/login (`admin@tramites.gob` / `admin123`)
+- **Mock interoperabilidad:** https://gestor-digital-tramites-publicos-vt.vercel.app/api/interop/citizen/V-12345678/documents
+
 ## Stack (gratuito hasta el deploy)
 - **Next.js** (App Router, TypeScript) — frontend + API
 - **PostgreSQL** (Docker) + **Prisma** ORM
@@ -50,4 +55,5 @@ Mock interop: http://localhost:3000/api/interop/citizen/V-12345678/documents
 - [x] Arquitectura técnica — ver `_bmad-output/epic-gestor-tramites-publicos/arch-epic-gestor-tramites-publicos/architecture.md`
 - [x] Implementación MVP (S1-S4) — Next.js + Prisma + Docker
 - [x] Validación build (`npm run build` OK)
-- [ ] Demo desplegada (pendiente credenciales/plataforma)
+- [x] Demo desplegada en Vercel: https://gestor-digital-tramites-publicos-vt.vercel.app/
+- [x] Mejora UI (frontend design) aplicada

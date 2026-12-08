@@ -13,15 +13,15 @@ export default async function AdminPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold">Backoffice</h1>
-          <p className="text-slate-600">Sesión: {admin.email}</p>
+          <h1 style={{fontSize:"2rem",margin:0}}>Backoffice</h1>
+          <p className="muted">Sesión: {admin.email}</p>
         </div>
         <form action="/api/admin/logout" method="post">
-          <button className="rounded border px-3 py-2 text-sm">Cerrar sesión</button>
+          <button className="btn-secondary">Cerrar sesión</button>
         </form>
       </div>
-      <div className="rounded-lg border bg-white p-4">
-        <h2 className="font-semibold mb-3">Trámites</h2>
+      <div className="card" style={{padding:"1.25rem"}}>
+        <h2 style={{marginTop:0,marginBottom:"0.75rem",fontSize:"1.1rem"}}>Trámites</h2>
         <table className="w-full text-sm">
           <thead><tr className="text-left border-b"><th className="py-2">Trámite</th><th>Institución</th><th>Versión</th><th></th></tr></thead>
           <tbody>
@@ -30,13 +30,13 @@ export default async function AdminPage() {
                 <td className="py-2">{p.name}</td>
                 <td>{p.institution.name}</td>
                 <td>{p.versions[0]?.version ? `v${p.versions[0].version}` : "sin versión"}</td>
-                <td><Link className="text-blue-700 underline" href={`/admin/procedures/${p.id}`}>Editar</Link></td>
+                <td><Link style={{color:"var(--ink)",textDecoration:"underline"}} href={`/admin/procedures/${p.id}`}>Editar</Link></td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      <p className="text-sm text-slate-500">MVP: edita datos del trámite y publica una nueva versión. Los cambios se reflejan en la vista pública.</p>
+      <p className="muted" style={{fontSize:"0.9rem"}}>MVP: edita datos del trámite y publica una nueva versión. Los cambios se reflejan en la vista pública.</p>
     </div>
   );
 }

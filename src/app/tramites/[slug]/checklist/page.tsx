@@ -70,61 +70,61 @@ export default function ChecklistPage() {
 
   return (
     <div className="space-y-6">
-      <Link href={`/tramites/${proc.slug}/caso?answers=${encodeURIComponent(JSON.stringify(answers))}`} className="text-sm text-blue-700 hover:underline">← Volver a mi caso</Link>
-      <h1 className="text-2xl font-bold">Checklist: {proc.name}</h1>
+      <Link href={`/tramites/${proc.slug}/caso?answers=${encodeURIComponent(JSON.stringify(answers))}`} style={{color:"var(--ink-muted)",fontSize:"0.9rem",textDecoration:"none"}}>← Volver a mi caso</Link>
+      <h1 style={{fontSize:"2rem",margin:0}}>Checklist: {proc.name}</h1>
 
-      <section className="rounded-lg border bg-white p-4 space-y-3">
-        <h2 className="font-semibold">Cero duplicidad (interoperabilidad simulada)</h2>
-        <div className="flex gap-2 flex-wrap">
-          <input value={nationalId} onChange={e=>setNationalId(e.target.value)} className="rounded border p-2" placeholder="ID ciudadano (ej. V-12345678)" />
-          <button onClick={consultInterop} className="rounded bg-slate-800 px-3 py-2 text-white">Consultar documentos validados</button>
+      <section className="card" style={{padding:"1.25rem",display:"grid",gap:"0.75rem"}}>
+        <h2 style={{margin:0,fontSize:"1.1rem"}}>Cero duplicidad (interoperabilidad simulada)</h2>
+        <div style={{display:"flex",gap:"0.6rem",flexWrap:"wrap"}}>
+          <input value={nationalId} onChange={e=>setNationalId(e.target.value)} className="input" style={{maxWidth:320}} placeholder="ID ciudadano (ej. V-12345678)" />
+          <button onClick={consultInterop} className="btn-secondary">Consultar documentos validados</button>
         </div>
-        {msg && <p className="text-sm text-slate-700">{msg}</p>}
-        <p className="text-xs text-slate-500">Prueba: V-12345678 (tiene documentos validados) / V-87654321 (sin registros).</p>
+        {msg && <p className="muted" style={{fontSize:"0.9rem"}}>{msg}</p>}
+        <p className="muted" style={{fontSize:"0.8rem"}}>Prueba: V-12345678 (tiene documentos validados) / V-87654321 (sin registros).</p>
       </section>
 
-      <section className="rounded-lg border bg-white p-4">
-        <h2 className="font-semibold mb-3">Requisitos para tu caso</h2>
-        <ul className="space-y-3">
+      <section className="card" style={{padding:"1.25rem"}}>
+        <h2 style={{marginTop:0,marginBottom:"0.9rem",fontSize:"1.1rem"}}>Requisitos para tu caso</h2>
+        <ul style={{listStyle:"none",padding:0,margin:0,display:"grid",gap:"0.75rem"}}>
           {items.map(it => (
-            <li key={it.id} className={`rounded border p-3 ${it.validatedBy ? "bg-green-50 border-green-300" : ""}`}>
-              <div className="flex items-start justify-between gap-2">
+            <li key={it.id} className="card" style={{padding:'1rem', background: it.validatedBy ? 'var(--valid-bg)' : '#fff', borderColor: it.validatedBy ? '#b9dbc9' : 'var(--line)'}}>
+              <div style={{display:"flex",justifyContent:"space-between",gap:"0.75rem",flexWrap:"wrap"}}>
                 <div>
-                  <p className="font-medium">{it.name}</p>
-                  <p className="text-sm text-slate-600">{it.description}</p>
+                  <p style={{margin:0,fontWeight:600}}>{it.name}</p>
+                  <p className="muted" style={{fontSize:"0.9rem",marginTop:"0.2rem"}}>{it.description}</p>
                 </div>
                 {it.validatedBy ? (
-                  <span className="rounded bg-green-700 px-2 py-1 text-xs text-white">✅ Validado por {it.validatedBy} — no consignar</span>
+                  <span className="pill pill-valid">✅ Validado por {it.validatedBy} — no consignar</span>
                 ) : (
-                  <span className="rounded bg-amber-100 px-2 py-1 text-xs text-amber-800">Pendiente</span>
+                  <span className="pill pill-pending">Pendiente</span>
                 )}
               </div>
               {!it.validatedBy && (
-                <div className="mt-2 flex flex-wrap items-center gap-3 text-sm">
-                  <label className="flex items-center gap-2"><input type="checkbox" checked={!!checked[it.id]} onChange={e=>setChecked(c=>({...c,[it.id]:e.target.checked}))} /> Ya lo tengo</label>
-                  <label className="flex items-center gap-2">Pre-cargar:
+                <div style={{marginTop:"0.75rem",display:"flex",flexWrap:"wrap",alignItems:"center",gap:"0.75rem 1rem",fontSize:"0.9rem"}}>
+                  <label style={{display:"flex",alignItems:"center",gap:"0.4rem"}}><input type="checkbox" checked={!!checked[it.id]} onChange={e=>setChecked(c=>({...c,[it.id]:e.target.checked}))} /> Ya lo tengo</label>
+                  <label style={{display:"flex",alignItems:"center",gap:"0.4rem"}}>Pre-cargar:
                     <input type="file" accept=".pdf,.jpg,.jpeg,.png" onChange={e=>{const f=e.target.files?.[0]; if(f) onUpload(it.id,f);}} />
                   </label>
-                  {uploads[it.id] && <span className="text-green-700">Archivo cargado ✓</span>}
+                  {uploads[it.id] && <span style={{color:"var(--valid)",fontSize:"0.85rem"}}>Archivo cargado ✓</span>}
                 </div>
               )}
             </li>
           ))}
         </ul>
-        <button onClick={generate} disabled={loading} className="mt-4 rounded bg-blue-700 px-4 py-2 text-white disabled:opacity-50">
+        <button onClick={generate} disabled={loading} className="btn-primary" style={{marginTop:"1rem"}}>
           {loading ? "Generando..." : "Generar comprobante (QR/PDF)"}
         </button>
       </section>
 
       {result?.verifyCode && (
-        <section className="rounded-lg border bg-green-50 p-4 space-y-2">
-          <h2 className="font-semibold text-green-800">Comprobante generado</h2>
-          <p>ID de verificación: <span className="font-mono">{result.verifyCode}</span></p>
-          <div className="flex gap-3 flex-wrap">
-            <a className="rounded bg-blue-700 px-3 py-2 text-white" href={`/api/verify/${result.verifyCode}?format=pdf`} target="_blank">Descargar PDF</a>
-            <Link className="rounded border px-3 py-2" href={`/verify/${result.verifyCode}`}>Ver página de verificación</Link>
+        <section className="card" style={{padding:"1.25rem",background:"var(--valid-bg)",borderColor:"#b9dbc9",display:"grid",gap:"0.6rem"}}>
+          <h2 style={{margin:0,color:"var(--valid)",fontSize:"1.1rem"}}>Comprobante generado</h2>
+          <p>ID de verificación: <span style={{fontFamily:"monospace"}}>{result.verifyCode}</span></p>
+          <div style={{display:"flex",gap:"0.75rem",flexWrap:"wrap"}}>
+            <a className="btn-primary" style={{textDecoration:"none"}} href={`/api/verify/${result.verifyCode}?format=pdf`} target="_blank">Descargar PDF</a>
+            <Link className="btn-secondary" style={{textDecoration:"none"}} href={`/verify/${result.verifyCode}`}>Ver página de verificación</Link>
           </div>
-          {result.qrDataUrl && <img src={result.qrDataUrl} alt="QR verificación" className="h-40 w-40 border bg-white p-2" />}
+          {result.qrDataUrl && <img src={result.qrDataUrl} alt="QR verificación" style={{width:160,height:160,border:"1px solid var(--line)",background:"#fff",padding:8}} />}
         </section>
       )}
     </div>

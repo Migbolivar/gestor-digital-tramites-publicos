@@ -2,4 +2,95 @@
 @tailwind components;
 @tailwind utilities;
 
-body { @apply bg-slate-50 text-slate-900; }
+:root {
+  --ink: #16312f;
+  --ink-muted: #4f6361;
+  --paper: #f7f6f2;
+  --paper-warm: #efeee8;
+  --line: #d7d9d4;
+  --accent: #c57a2a;
+  --accent-dark: #a85f16;
+  --valid: #1f7a57;
+  --valid-bg: #e9f5ef;
+  --danger: #b54a3c;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display), Georgia, serif;
+  letter-spacing: -0.01em;
+}
+
+a { color: inherit; }
+
+.site-shell {
+  min-height: 100vh;
+}
+
+.container-page {
+  margin: 0 auto;
+  max-width: 1040px;
+  padding: 0 1.25rem;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--ink);
+  color: #fff;
+  padding: 0.7rem 1.1rem;
+  border-radius: 3px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+}
+.btn-primary:hover { background: #0f2322; }
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: transparent;
+  color: var(--ink);
+  padding: 0.65rem 1rem;
+  border-radius: 3px;
+  font-size: 0.95rem;
+  border: 1px solid var(--ink);
+  cursor: pointer;
+}
+.input {
+  width: 100%;
+  border: 1px solid #bfc8c6;
+  background: #fff;
+  padding: 0.7rem 0.85rem;
+  border-radius: 3px;
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+.input:focus { outline: 2px solid #9bb7b2; outline-offset: 1px; border-color: var(--ink); }
+.label { font-size: 0.85rem; color: var(--ink-muted); display: block; margin-bottom: 0.25rem; }
+.muted { color: var(--ink-muted); }
+.pill {
+  display: inline-block;
+  font-size: 0.78rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 2px;
+  background: var(--paper-warm);
+  color: var(--ink-muted);
+  border: 1px solid var(--line);
+}
+.pill-valid { background: var(--valid-bg); color: var(--valid); border-color: #b9dbc9; }
+.pill-pending { background: #fbf3e8; color: #9a5a12; border-color: #ecd8b8; }

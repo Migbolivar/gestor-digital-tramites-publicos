@@ -44,33 +44,33 @@ export default async function EditProcedure({ params }: { params: { id: string }
 
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-bold">Editar trámite</h1>
-      <p className="text-slate-600">{p.institution.name}</p>
-      <form action={save} className="space-y-4 rounded-lg border bg-white p-4">
-        <label className="block text-sm">Nombre<input name="name" defaultValue={p.name} className="mt-1 w-full rounded border p-2" /></label>
-        <label className="block text-sm">Descripción<textarea name="description" defaultValue={p.description} className="mt-1 w-full rounded border p-2" /></label>
+      <h1 style={{fontSize:"2rem",margin:0}}>Editar trámite</h1>
+      <p className="muted">{p.institution.name}</p>
+      <form action={save} className="card" style={{padding:"1.25rem",display:"grid",gap:"1rem"}}>
+        <label className="label">Nombre<input name="name" defaultValue={p.name} className="input" style={{marginTop:"0.25rem"}} /></label>
+        <label className="label">Descripción<textarea name="description" defaultValue={p.description} className="input" style={{marginTop:"0.25rem"}} /></label>
         <div className="grid gap-3 md:grid-cols-2">
-          <label className="block text-sm">Días estimados<input name="estimatedDays" type="number" defaultValue={p.estimatedDays} className="mt-1 w-full rounded border p-2" /></label>
-          <label className="block text-sm">Costo<input name="cost" type="number" step="0.01" defaultValue={Number(p.cost)} className="mt-1 w-full rounded border p-2" /></label>
-          <label className="block text-sm">Vigencia<input name="validity" defaultValue={p.validity} className="mt-1 w-full rounded border p-2" /></label>
-          <label className="block text-sm">Canal<input name="channel" defaultValue={p.channel} className="mt-1 w-full rounded border p-2" /></label>
+          <label className="label">Días estimados<input name="estimatedDays" type="number" defaultValue={p.estimatedDays} className="input" style={{marginTop:"0.25rem"}} /></label>
+          <label className="label">Costo<input name="cost" type="number" step="0.01" defaultValue={Number(p.cost)} className="input" style={{marginTop:"0.25rem"}} /></label>
+          <label className="label">Vigencia<input name="validity" defaultValue={p.validity} className="input" style={{marginTop:"0.25rem"}} /></label>
+          <label className="label">Canal<input name="channel" defaultValue={p.channel} className="input" style={{marginTop:"0.25rem"}} /></label>
         </div>
-        <label className="block text-sm">Ubicación<input name="officeAddress" defaultValue={p.officeAddress} className="mt-1 w-full rounded border p-2" /></label>
+        <label className="label">Ubicación<input name="officeAddress" defaultValue={p.officeAddress} className="input" style={{marginTop:"0.25rem"}} /></label>
 
         <div className="border-t pt-4">
           <h2 className="font-semibold mb-2">Requisitos (edición rápida)</h2>
           <div className="space-y-3">
             {p.requirements.map(r => (
-              <div key={r.id} className="rounded border p-3">
-                <p className="text-xs text-slate-500">{r.code} · {r.documentType}</p>
-                <input name={`req_${r.id}_name`} defaultValue={r.name} className="mt-1 w-full rounded border p-2 text-sm" />
-                <input name={`req_${r.id}_desc`} defaultValue={r.description} className="mt-1 w-full rounded border p-2 text-sm" />
+              <div key={r.id} className="card" style={{padding:"0.75rem"}}>
+                <p className="muted" style={{fontSize:"0.78rem"}}>{r.code} · {r.documentType}</p>
+                <input name={`req_${r.id}_name`} defaultValue={r.name} className="input" style={{marginTop:"0.25rem"}} />
+                <input name={`req_${r.id}_desc`} defaultValue={r.description} className="input" style={{marginTop:"0.25rem"}} />
               </div>
             ))}
           </div>
         </div>
 
-        <button className="rounded bg-blue-700 px-4 py-2 text-white">Guardar y publicar versión</button>
+        <button className="btn-primary">Guardar y publicar versión</button>
       </form>
     </div>
   );

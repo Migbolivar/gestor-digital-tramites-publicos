@@ -17,15 +17,15 @@ export default function AdminLogin() {
   }
 
   return (
-    <div className="mx-auto max-w-md rounded-lg border bg-white p-6">
-      <h1 className="text-xl font-bold mb-4">Acceso administración</h1>
+    <div className="card" style={{maxWidth:480,margin:"2rem auto",padding:"1.5rem"}}>
+      <h1 style={{fontSize:"1.6rem",marginTop:0,marginBottom:"1rem"}}>Acceso administración</h1>
       <form onSubmit={submit} className="space-y-3">
-        <input className="w-full rounded border p-2" value={email} onChange={e=>setEmail(e.target.value)} placeholder="Correo" />
-        <input className="w-full rounded border p-2" type="password" value={password} onChange={e=>setPassword(e.target.value)} placeholder="Contraseña" />
-        {error && <p className="text-sm text-red-700">{error}</p>}
-        <button className="rounded bg-blue-700 px-4 py-2 text-white">Ingresar</button>
+        <input className="input" value={email} onChange={e=>setEmail(e.target.value)} placeholder="Correo" />
+        <input className="input" type="password" value={password} onChange={e=>setPassword(e.target.value)} placeholder="Contraseña" />
+        {error && <p style={{color:"var(--danger)",fontSize:"0.9rem"}}>{error}</p>}
+        <button className="btn-primary">Ingresar</button>
       </form>
-      <p className="mt-3 text-xs text-slate-500">Credenciales seed: admin@tramites.gob / admin123</p>
+      <p className="muted" style={{marginTop:"0.75rem",fontSize:"0.8rem"}}>Credenciales seed: admin@tramites.gob / admin123</p>
     </div>
   );
 }
