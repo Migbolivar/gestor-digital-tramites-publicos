@@ -78,7 +78,7 @@ export default function ChecklistPage() {
       <section className="card" style={{padding:"1.25rem",display:"grid",gap:"0.75rem"}}>
         <h2 style={{margin:0,fontSize:"1.1rem"}}>Cero duplicidad (interoperabilidad simulada)</h2>
         <div style={{display:"flex",gap:"0.6rem",flexWrap:"wrap"}}>
-          <input value={nationalId} onChange={e=>setNationalId(e.target.value)} className="input" style={{maxWidth:320}} placeholder="Ej. V-12345678…" autocomplete="off" name="nationalId" />
+          <input value={nationalId} onChange={e=>setNationalId(e.target.value)} className="input" style={{maxWidth:320}} placeholder="Ej. V-12345678…" autoComplete="off" name="nationalId" />
           <button type="button" onClick={consultInterop} className="btn-secondary">Consultar documentos validados</button>
         </div>
         <p className="muted" style={{fontSize:"0.9rem"}} aria-live="polite">{msg}</p>
