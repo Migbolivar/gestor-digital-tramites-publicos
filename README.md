@@ -30,7 +30,7 @@ Fuente única y dinámica de requisitos para trámites públicos: consulta un tr
 ## Estado del proyecto
 - [x] Validación de idea (Business Analyst)
 - [x] Spec MVP (Product Manager)
-- [ ] Backlog épicas/historias (Product Owner)
+- [x] Backlog épicas/historias (Product Owner) — ver `_bmad-output/epic-gestor-tramites-publicos/`
 - [ ] Diseño UX
 - [ ] Arquitectura técnica
 - [ ] Implementación
