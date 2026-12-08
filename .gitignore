@@ -29,3 +29,4 @@ uploads/
 
 # Personal (no commit) BMad
 _bmad/custom/config.user.toml
+.neon
