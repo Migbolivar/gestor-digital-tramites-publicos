@@ -49,4 +49,5 @@ Mock interop: http://localhost:3000/api/interop/citizen/V-12345678/documents
 - [x] Diseño UX — ver `_bmad-output/epic-gestor-tramites-publicos/ux-epic-gestor-tramites-publicos/ux-flow.md`
 - [x] Arquitectura técnica — ver `_bmad-output/epic-gestor-tramites-publicos/arch-epic-gestor-tramites-publicos/architecture.md`
 - [x] Implementación MVP (S1-S4) — Next.js + Prisma + Docker
-- [ ] Demo desplegada
+- [x] Validación build (`npm run build` OK)
+- [ ] Demo desplegada (pendiente credenciales/plataforma)
