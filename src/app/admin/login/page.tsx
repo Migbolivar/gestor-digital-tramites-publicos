@@ -21,7 +21,7 @@ export default function AdminLogin() {
       <h1 style={{fontSize:"1.6rem",marginTop:0,marginBottom:"1rem"}}>Acceso administración</h1>
       <form onSubmit={submit} className="space-y-3">
         <label className="label" htmlFor="email">Correo</label>
-        <input id="email" className="input" value={email} onChange={e=>setEmail(e.target.value)} placeholder="correo@ejemplo.gob" autoComplete="username" />
+        <input id="email" className="input" type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="correo@ejemplo.gob" autoComplete="username" spellCheck={false} />
         <label className="label" htmlFor="password">Contraseña</label>
         <input id="password" className="input" type="password" value={password} onChange={e=>setPassword(e.target.value)} placeholder="Contraseña" autoComplete="current-password" />
         {error && <p style={{color:"var(--danger)",fontSize:"0.9rem"}}>{error}</p>}

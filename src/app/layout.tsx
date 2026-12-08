@@ -9,12 +9,14 @@ const display = Source_Serif_4({ subsets: ["latin"], variable: "--font-display" 
 export const metadata: Metadata = {
   title: "Gestor Digital de Trámites Públicos",
   description: "Fuente única de requisitos para trámites públicos",
+  themeColor: "#f7f6f2",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es" className={`${body.variable} ${display.variable}`}>
       <body className="site-shell">
+        <a href="#main-content" className="sr-only" style={{position:'absolute'}}>Saltar al contenido</a>
         <header style={{ borderBottom: "1px solid var(--line)", background: "#fbfaf7" }}>
           <div className="container-page" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", paddingTop: "1rem", paddingBottom: "1rem", gap: "1rem", flexWrap: "wrap" }}>
             <Link href="/" style={{ textDecoration: "none" }}>
@@ -30,7 +32,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </nav>
           </div>
         </header>
-        <main className="container-page" style={{ paddingTop: "2rem", paddingBottom: "3rem" }}>{children}</main>
+        <main id="main-content" className="container-page" style={{ paddingTop: "2rem", paddingBottom: "3rem" }}>{children}</main>
         <footer style={{ borderTop: "1px solid var(--line)", padding: "1.25rem 0", color: "var(--ink-muted)", fontSize: "0.82rem" }}>
           <div className="container-page">Prototipo MVP — datos simulados para demostración.</div>
         </footer>

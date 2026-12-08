@@ -17,6 +17,7 @@ export default function ChecklistPage() {
   const [checked, setChecked] = useState<Record<string, boolean>>({});
   const [uploads, setUploads] = useState<Record<string, string>>({});
   const [msg, setMsg] = useState("");
+  const [uploadError, setUploadError] = useState("");
   const [result, setResult] = useState<any>(null);
   const [loading, setLoading] = useState(false);
 
@@ -38,10 +39,11 @@ export default function ChecklistPage() {
   }
 
   async function onUpload(reqId: string, file: File) {
+    setUploadError("");
     const fd = new FormData(); fd.append("file", file);
     const r = await fetch("/api/uploads", { method: "POST", body: fd });
     const d = await r.json();
-    if (!r.ok) { alert(d.error || "Error al subir"); return; }
+    if (!r.ok) { setUploadError(d.error || "Error al subir el archivo."); return; }
     setUploads(u => ({ ...u, [reqId]: d.filePath }));
   }
 
@@ -66,7 +68,7 @@ export default function ChecklistPage() {
     setLoading(false);
   }
 
-  if (!proc) return <p>Cargando...</p>;
+  if (!proc) return <p role="status" aria-live="polite">Cargando…</p>;
 
   return (
     <div className="space-y-6">
@@ -76,7 +78,7 @@ export default function ChecklistPage() {
       <section className="card" style={{padding:"1.25rem",display:"grid",gap:"0.75rem"}}>
         <h2 style={{margin:0,fontSize:"1.1rem"}}>Cero duplicidad (interoperabilidad simulada)</h2>
         <div style={{display:"flex",gap:"0.6rem",flexWrap:"wrap"}}>
-          <input value={nationalId} onChange={e=>setNationalId(e.target.value)} className="input" style={{maxWidth:320}} placeholder="ID ciudadano (ej. V-12345678)" />
+          <input value={nationalId} onChange={e=>setNationalId(e.target.value)} className="input" style={{maxWidth:320}} placeholder="Ej. V-12345678…" autocomplete="off" name="nationalId" />
           <button type="button" onClick={consultInterop} className="btn-secondary">Consultar documentos validados</button>
         </div>
         <p className="muted" style={{fontSize:"0.9rem"}} aria-live="polite">{msg}</p>
@@ -107,13 +109,14 @@ export default function ChecklistPage() {
                     <input aria-label={`Pre-cargar archivo para ${it.name}`} type="file" accept=".pdf,.jpg,.jpeg,.png" onChange={e=>{const f=e.target.files?.[0]; if(f) onUpload(it.id,f);}} />
                   </label>
                   {uploads[it.id] && <span style={{color:"var(--valid)",fontSize:"0.85rem"}}>Archivo cargado ✓</span>}
+                  {uploadError && <span role="alert" style={{color:"var(--danger)",fontSize:"0.85rem"}}>{uploadError}</span>}
                 </div>
               )}
             </li>
           ))}
         </ul>
         <button type="button" onClick={generate} disabled={loading} className="btn-primary" style={{marginTop:"1rem"}}>
-          {loading ? "Generando..." : "Generar comprobante (QR/PDF)"}
+          {loading ? "Generando…" : "Generar comprobante (QR/PDF)"}
         </button>
       </section>
 
@@ -125,7 +128,7 @@ export default function ChecklistPage() {
             <a className="btn-primary" style={{textDecoration:"none"}} href={`/api/verify/${result.verifyCode}?format=pdf`} target="_blank">Descargar PDF</a>
             <Link className="btn-secondary" style={{textDecoration:"none"}} href={`/verify/${result.verifyCode}`}>Ver página de verificación</Link>
           </div>
-          {result.qrDataUrl && <img src={result.qrDataUrl} alt="QR verificación" style={{width:160,height:160,border:"1px solid var(--line)",background:"#fff",padding:8}} />}
+          {result.qrDataUrl && <img src={result.qrDataUrl} alt="QR de verificación del comprobante" width={160} height={160} style={{width:160,height:160,border:"1px solid var(--line)",background:"#fff",padding:8}} />}
         </section>
       )}
     </div>

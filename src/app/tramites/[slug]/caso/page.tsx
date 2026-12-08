@@ -23,8 +23,8 @@ export default function CasoPage() {
     return evaluateRequirements(proc.requirements, proc.rules, answers);
   }, [proc, answers]);
 
-  if (loading) return <p>Cargando...</p>;
-  if (!proc || (proc as any).error) return <p>No se encontró el trámite.</p>;
+  if (loading) return <p role="status" aria-live="polite">Cargando…</p>;
+  if (!proc || (proc as any).error) return <p role="alert">No se encontró el trámite.</p>;
 
   const answersParam = encodeURIComponent(JSON.stringify(answers));
 
