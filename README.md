@@ -1,0 +1,37 @@
+# P5IA — Gestor Digital de Trámites Públicos
+
+Fuente única y dinámica de requisitos para trámites públicos: consulta un trámite, responde un breve cuestionario condicional y obtén una lista de verificación descargable y verificable, con simulación de interoperabilidad entre entes para identificar qué documentos ya posee el Estado y cuáles debe aportar el usuario.
+
+> Proyecto desarrollado para el reto **"Gestor Digital de Trámites Públicos"** (Hackatón 2026).
+
+## Stack (gratuito hasta el deploy)
+- **Next.js** (App Router, TypeScript) — frontend + API
+- **PostgreSQL** (Docker) + **Prisma** ORM
+- **Auth.js** (Credentials) para backoffice admin
+- **Zod** (validación) + **Tailwind CSS** (UI)
+- **pdf-lib** (PDF) + **qrcode** (QR)
+- **Docker / Docker Compose** (ejecución local)
+
+## Módulos del MVP
+1. Buscador inteligente y catálogo unificado (5 trámites, ≥3 instituciones)
+2. Motor de reglas condicionales “Mi Caso Exacto” (2–4 preguntas dinámicas)
+3. Interoperabilidad / cero duplicidad (API mock simulada)
+4. Checklist interactivo + comprobante de pre-validación (QR/PDF)
+5. Panel de administración institucional (backoffice con versionado)
+
+## Documentación
+- [Spec MVP](./_bmad-output/mvp-spec.md) — alcance, criterios de aceptación, modelo de datos, contrato mock de interoperabilidad.
+
+## Despliegue local
+```bash
+# Pendiente: instrucciones Docker Compose (app + db)
+```
+
+## Estado del proyecto
+- [x] Validación de idea (Business Analyst)
+- [x] Spec MVP (Product Manager)
+- [ ] Backlog épicas/historias (Product Owner)
+- [ ] Diseño UX
+- [ ] Arquitectura técnica
+- [ ] Implementación
+- [ ] Demo desplegada
