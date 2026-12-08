@@ -86,7 +86,7 @@ Un ciudadano identifica en menos de 3 minutos los requisitos exactos de su trám
 ## Notes
 
 - Decision: 2026-12-08 — Estructura de un epic standalone con 4 historias verticales (hackathon MVP).
-- Open question: ¿Cuáles 5 trámites y 3 instituciones exactas se cargarán en seeds?
-- Open question: ¿QR codifica solo resumen o enlaza a `/verify/{id}`? (recomendado: ruta verificable).
-- Open question: ¿Pre-carga guarda archivo en volumen Docker o solo valida metadata? (recomendado: guardar en volumen + validar tipo/tamaño).
+- Decision: 2026-12-08 — Seeds (5 trámites, 3 instituciones): SAIME (Identidad): "Solicitud de Cédula de Identidad", "Solicitud de Pasaporte"; Registro Civil (Registros): "Solicitud de Partida de Nacimiento", "Solicitud de Acta de Matrimonio"; SAREN (Registros): "Solicitud de Copia Certificada de Documento".
+- Decision: 2026-12-08 — QR enlaza a ruta verificable `/verify/{id}` (no solo resumen).
+- Decision: 2026-12-08 — Pre-carga guarda archivos en volumen Docker y valida tipo/tamaño.
 - Assumption: autenticación admin por credenciales seed (no SSO estatal).
