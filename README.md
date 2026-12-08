@@ -24,8 +24,18 @@ Fuente única y dinámica de requisitos para trámites públicos: consulta un tr
 
 ## Despliegue local
 ```bash
-# Pendiente: instrucciones Docker Compose (app + db)
+# 1) Copiar variables
+cp .env.example .env
+
+# 2) Levantar app + db
+docker compose up --build
+
+# 3) (primera vez) aplicar schema y seed
+docker compose exec web npx prisma db push
+docker compose exec web npx prisma db seed
+# o localmente: npm install && npx prisma db push && npm run prisma:seed
 ```
+App: http://localhost:3000
 
 ## Estado del proyecto
 - [x] Validación de idea (Business Analyst)
